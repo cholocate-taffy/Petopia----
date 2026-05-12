@@ -1,0 +1,81 @@
+/* 1. 引入高级英文字体与图标库 */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* 🌟 完美的混合字体栈：英文优先，紧接苹果苹方，再接 Windows 雅黑 */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-headline: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* 🌟 核心配色修复：还原设计稿的高级感 */
+  /* 主色调：焦糖土橘色 (Primary) */
+  --color-primary: #f9873e;
+  --color-primary-dim: #914100;
+  --color-on-primary: #ffffff;
+
+  /* 主容器色：温暖的奶油橘 */
+  --color-primary-container: #f9873e;
+  --color-on-primary-container: #451b00;
+
+  /* 次色调：森林绿 (用于多宠优惠、安全协议) */
+  --color-secondary: #005d4e;
+  --color-secondary-dim: #006454;
+  --color-secondary-container: #9bf3dc;
+  --color-on-secondary-container: #005d4e;
+
+  /* 第三色调：深紫色 (用于医疗/特殊护理) */
+  --color-tertiary: #7f4cb2;
+  --color-tertiary-container: #cd9bff;
+
+  /* 🌟 背景与容器：还原“奶油感”底色 */
+  --color-background: #fcf9f4;
+  --color-surface: #fcf9f4;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fcf9f4;
+  --color-surface-container: #f6f3ee;
+  --color-surface-container-high: #f0eee8;
+  --color-surface-container-highest: #cd9bff;
+
+  /* 文字色：深石板灰 */
+  --color-on-surface: #383835;
+  --color-on-surface-variant: #656461;
+
+  /* 边框与辅助色 */
+  --color-outline: #82807c;
+  --color-outline-variant: #bbb9b4;
+  --color-error: #be2d06;
+
+  /* 圆角标准 */
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-sans antialiased;
+    /* 🌟 核心：强制开启字体平滑渲染，消除锯齿，让字体变圆润饱满 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@layer utilities {
+
+  /* 导航栏毛玻璃特效 */
+  .glass {
+    @apply bg-surface-container-lowest/80 backdrop-blur-xl border-b border-surface-container-high/30;
+  }
+
+  /* 按钮渐变：还原设计稿的焦糖渐变 */
+  .btn-gradient {
+    background: linear-gradient(135deg, #a44a00 0%, #f9873e 100%);
+  }
+
+  /* 弥散阴影：比普通阴影更柔和 */
+  .editorial-shadow {
+    box-shadow: 0px 24px 48px -12px rgba(164, 74, 0, 0.08), 0px 8px 16px -4px rgba(164, 74, 0, 0.04);
+  }
+}
